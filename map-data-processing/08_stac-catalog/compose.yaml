@@ -1,0 +1,40 @@
+x-stac: &stac
+  image: glare-stac:local
+  build: .
+  user: "${LOCAL_UID:-1000}:${LOCAL_GID:-1000}"
+  read_only: true
+  cap_drop: [ALL]
+  security_opt:
+    - no-new-privileges:true
+  tmpfs:
+    - /tmp
+
+services:
+  generate:
+    <<: *stac
+    network_mode: none
+    volumes:
+      - type: bind
+        source: ../06_generate-map-distribution/result_cog
+        target: /data
+        read_only: true
+        bind:
+          create_host_path: false
+      - type: bind
+        source: ./stac
+        target: /app/stac
+        bind:
+          create_host_path: false
+    environment:
+      DATA_DIR: /data
+
+  validate:
+    <<: *stac
+    command: ["stac-validator", "validate", "stac/catalog.json", "--recursive"]
+    volumes:
+      - type: bind
+        source: ./stac
+        target: /app/stac
+        read_only: true
+        bind:
+          create_host_path: false

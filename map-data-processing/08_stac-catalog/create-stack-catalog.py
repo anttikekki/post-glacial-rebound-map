@@ -9,7 +9,7 @@ import rasterio
 from rio_stac.stac import create_stac_item
 import os
 
-DATA_DIR = Path("../06_generate-map-distribution/result_cog")
+DATA_DIR = Path(os.environ.get("DATA_DIR", "../06_generate-map-distribution/result_cog"))
 OUTPUT_DIR = Path("stac")
 
 BASE_URL = "https://maannousu.info/api/v2"
@@ -36,6 +36,9 @@ def label(year: int) -> str:
 
 
 def main() -> None:
+    paths = sorted(DATA_DIR.glob("*.tif"))
+    if not paths:
+        raise FileNotFoundError(f"No GeoTIFF files found in {DATA_DIR.resolve()}")
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
 
     collection = pystac.Collection(
@@ -65,7 +68,7 @@ def main() -> None:
     )
     collection.title = "Glacial Land Adjustment Regenerator (Glare)"
 
-    for path in sorted(DATA_DIR.glob("*.tif")):
+    for path in paths:
         year = parse_year(path.name)
         year_label = label(year)
         file_size = os.path.getsize(path)
