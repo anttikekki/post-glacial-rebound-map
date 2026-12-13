@@ -3,11 +3,15 @@
 set -e
 
 # Source directories
-UI_BUILD_DIR="../../ui/public"
+UI_DIR="../../ui"
+UI_BUILD_DIR="$UI_DIR/public"
 STAC_BUILD_DIR="../../map-data-processing/08_stac-catalog/stac"
 
 # Target directory
 TARGET="public"
+
+echo "Building UI..."
+npm --prefix "$UI_DIR" run build
 
 echo "Cleaning $TARGET..."
 rm -rf "$TARGET"

@@ -1,4 +1,4 @@
-import rangeParser from "range-parser";
+import { parse } from "range-parser";
 import { corsHeaders } from "./corsUtils";
 
 type ParseRangeHeaderSuccess = {
@@ -35,8 +35,8 @@ export const parseRangeHeader = (
     };
   }
 
-  const ranges = rangeParser(fileSizeInBytes, rangeHeader);
-  if (ranges === -1 || ranges === -2) {
+  const { code, ranges } = parse(fileSizeInBytes, rangeHeader);
+  if (code !== 0 || ranges.length === 0) {
     return {
       success: false,
       errorResponse: new Response("Range Not Satisfiable", {

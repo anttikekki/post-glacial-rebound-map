@@ -5,7 +5,7 @@
 {
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "post-glacial-rebound-worker",
-  "compatibility_date": "2026-04-14",
+  "compatibility_date": "2026-12-08",
   "main": "src/index.ts",
   "assets": {
     "directory": "./public",

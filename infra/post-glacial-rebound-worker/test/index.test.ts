@@ -185,16 +185,19 @@ describe("Worker", () => {
       expect(response.status).toBe(416);
     });
 
-    it("returns 416 for multiple ranges (unsupported)", async () => {
-      const response = await exports.default.fetch(
-        "http://maannousu.info/api/v2/ice/-10000",
-        {
-          method: "GET",
-          headers: { Range: "bytes=0-1,3-4" },
-        },
-      );
+    it.each(["bytes=0-1,3-4", "bytes=0-1,1000-", "bytes=0-1,x-"])(
+      "returns 416 for unsupported multiple ranges: %s",
+      async (range) => {
+        const response = await exports.default.fetch(
+          "http://maannousu.info/api/v2/ice/-10000",
+          {
+            method: "GET",
+            headers: { Range: range },
+          },
+        );
 
-      expect(response.status).toBe(416);
-    });
+        expect(response.status).toBe(416);
+      },
+    );
   });
 });
