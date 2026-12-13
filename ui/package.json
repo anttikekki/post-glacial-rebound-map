@@ -8,10 +8,10 @@
     "url": "https://github.com/anttikekki/post-glacial-rebound-map.git"
   },
   "scripts": {
-    "start:dev:local-worker": "MAANNOUSU_API_BASE_URL=http://localhost:8787 webpack serve --open --mode development",
-    "start:dev:fake-local-worker": "MAANNOUSU_API_BASE_URL=http://localhost:3000 webpack serve --open --mode development",
-    "start:prod:remote-worker": "MAANNOUSU_API_BASE_URL=https://maannousu.info webpack serve --open --mode production",
-    "build": "webpack --mode production",
+    "start:dev:local-worker": "MAANNOUSU_API_BASE_URL=http://localhost:8787 vite --open",
+    "start:dev:fake-local-worker": "MAANNOUSU_API_BASE_URL=http://localhost:3000 vite --open",
+    "start:prod:remote-worker": "MAANNOUSU_API_BASE_URL=https://maannousu.info vite --open --mode production",
+    "build": "tsc --noEmit && vite build",
     "check-updates": "npx npm-check-updates"
   },
   "dependencies": {
@@ -29,16 +29,10 @@
   },
   "devDependencies": {
     "@types/bootstrap": "5.2.11",
-    "copy-webpack-plugin": "14.0.0",
-    "css-loader": "7.1.5",
-    "html-webpack-plugin": "5.6.8",
-    "mini-css-extract-plugin": "2.10.2",
+    "@types/node": "26.6.6",
+    "lodash": "4.18.1",
     "npm-check-updates": "23.1.1",
-    "style-loader": "4.0.0",
-    "ts-loader": "9.6.2",
     "typescript": "6.0.3",
-    "webpack": "5.112.2",
-    "webpack-cli": "7.2.3",
-    "webpack-dev-server": "6.1.0"
+    "vite": "8.4.2"
   }
 }
